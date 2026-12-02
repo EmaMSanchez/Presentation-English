@@ -1,0 +1,25 @@
+@import url("./assets/manrope.css");
+
+:root {
+  color-scheme: light;
+  --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px;
+  --space-xl: 32px; --space-2xl: 40px; --space-3xl: 48px; --space-4xl: 64px; --space-5xl: 80px; --space-6xl: 96px;
+  --text-xs: 0.75rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.125rem; --text-xl: 1.25rem;
+  --text-2xl: 1.5rem; --text-3xl: 1.875rem; --text-4xl: 2.25rem; --text-5xl: 3rem; --text-6xl: 3.75rem; --text-7xl: 4.5rem; --text-8xl: 6rem;
+  --text-display: var(--text-7xl); --text-section: var(--text-6xl); --text-title: var(--text-3xl); --text-lead: var(--text-xl);
+  --ease-out: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --container: 1440px; --gutter: var(--space-4xl); --gap-columns: var(--space-xl);
+  --header-height: 64px; --control-height: 48px;
+  --z-raised: 10; --z-sticky: 20; --z-sticky-nav: 30;
+  --color-paper: #f6f2e7; --color-paper-2: #ece6d7; --color-paper-3: #e1d7c1;
+  --color-ink: #153a35; --color-ink-2: #284743; --color-muted: #50625a;
+  --color-rule: #c6c8b8; --color-rule-2: #8c9b8c;
+  --color-accent: #206459; --color-accent-ink: var(--color-paper); --color-focus: #0b6558;
+  --color-deep: #132f30; --color-deep-ink: #edf4ea; --color-deep-muted: #b9d2ca; --color-deep-rule: #698985;
+  --color-map-water: #dcebe4; --color-map-land: #f4efde; --color-map-line: #91a89e; --color-map-grid: #b9ccc2;
+  --color-focus-inverse: #bcead6; --color-clear: transparent;
+  --font-display: "Manrope", ui-sans-serif, sans-serif; --font-body: var(--font-display);
+  --rule-hair: 1px; --rule-heavy: 3px;
+  --tracking-display: -0.055em; --display-weight: 700;
+}

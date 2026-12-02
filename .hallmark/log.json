@@ -1,0 +1,34 @@
+[
+ {
+  "shape": "Photographic chapters",
+  "theme": "Editorial",
+  "axes": "light/grotesk-sans/chromatic-green",
+  "hero": "Poster",
+  "nav": "edge-aligned chapter index",
+  "footer": "colophon",
+  "imagery": "locally bundled licensed Wikimedia photographs and Natural Earth cartography",
+  "photos": [
+   "Morro_do_Macaco_(5448388764).jpg",
+   "Cardume_de_peixes_2.jpg",
+   "Porto_Belo_-_panoramio_(2).jpg",
+   "Praia_de_Bombas.jpg"
+  ],
+  "entry": "photo",
+  "fingerprint": "Overlapping|Asymmetric spans|Bleed-colour block|Solid|Tightly cropped to the grid|Fade-up stagger",
+  "sections": [
+   "Poster cover",
+   "Coast map and census",
+   "Underwater showcase",
+   "Sights with a two-item itinerary",
+   "Boat trip statement",
+   "Family memory with a coastal photo",
+   "Thank you",
+   "Colophon"
+  ],
+  "signature": "Both bays of Canto Grande on a single postcard cover",
+  "waived": [],
+  "prompt": "An offline English classroom presentation about Bombinhas, paced with arrow keys and ordinary scroll, with a single animated boat-trip anecdote.",
+  "date": "2026-12-02",
+  "mode": "build"
+ }
+]

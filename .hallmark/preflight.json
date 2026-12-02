@@ -1,0 +1,10 @@
+{
+  "scanned": "2026-12-02",
+  "findings": {
+    "content": "Proyecto Final Ingles.md:7–23 is the English oral presentation.",
+    "design": "No existing website, assets, framework or design system; the approved plan calls for a photographic, classroom-ready postcard.",
+    "use": "Presentation for a class; keyboard chapter advance and ordinary reading scroll, without a network connection."
+  },
+  "preserve": ["Four English chapters", "Speaker’s first-person account", "Speaker-controlled pace"],
+  "introduce": ["Editorial photographic scenes", "Local cartography and licensed photos", "One story reveal", "Presentation controls"]
+}
