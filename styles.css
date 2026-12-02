@@ -287,10 +287,12 @@
 }
 
 .summer {
-  margin-top: var(--space-xs);
+  margin-top: var(--space-md);
   color: var(--color-muted);
-  font-size: var(--text-md);
+  font-size: var(--text-lg);
 }
+
+.summer strong { color: var(--color-ink); }
 
 .coast-map {
   width: 100%;
@@ -382,12 +384,13 @@
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   gap: var(--space-md);
-  padding-block: var(--space-lg);
+  padding-block: var(--space-sm);
   border-bottom: var(--rule-hair) solid var(--color-rule);
 }
 
 .place-list .icon { margin-top: var(--space-2xs); color: var(--color-accent); }
-.place-list p { margin-top: var(--space-xs); color: var(--color-ink-2); font-size: var(--text-lg); }
+.place-list h3 { font-size: var(--text-2xl); letter-spacing: -0.025em; }
+.place-list p { margin-top: var(--space-2xs); color: var(--color-ink-2); font-size: var(--text-lg); }
 
 .story {
   background: var(--color-map-water);
