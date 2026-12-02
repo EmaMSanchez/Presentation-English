@@ -392,6 +392,15 @@
 .place-list h3 { font-size: var(--text-2xl); letter-spacing: -0.025em; }
 .place-list p { margin-top: var(--space-2xs); color: var(--color-ink-2); font-size: var(--text-lg); }
 
+.song-link {
+  display: inline-block;
+  margin-top: var(--space-xs);
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+.song-link:hover { color: var(--color-ink); }
+
 .story {
   background: var(--color-map-water);
 }
