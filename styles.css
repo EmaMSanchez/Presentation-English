@@ -486,6 +486,20 @@ body { padding-top: var(--header-height); }
   }
   .story-line:last-child { --pause: 180ms; }
 
+  .closing-word { white-space: nowrap; }
+  .closing-word > span { display: inline-block; }
+
+  .closing.is-current .closing-word > span {
+    animation: letter-hop 3600ms ease-out infinite;
+    animation-delay: calc(var(--dur-slide) + 300ms + var(--beat) * 65ms);
+  }
+
+  @keyframes letter-hop {
+    0%, 10%, 16%, 100% { transform: translateY(0); }
+    5% { transform: translateY(-0.14em); animation-timing-function: ease-in; }
+    13% { transform: translateY(-0.035em); animation-timing-function: ease-in; }
+  }
+
   @keyframes enter-scene {
     from { opacity: 0.24; transform: translateY(14px); }
     to { opacity: 1; transform: translateY(0); }

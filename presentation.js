@@ -18,6 +18,21 @@
   let traveling = false;
   let observer;
 
+  function prepareClosing() {
+    const title = document.querySelector("#thanks-title");
+    title.setAttribute("aria-label", title.innerText.trim().replace(/\s+/g, " "));
+    let beat = 0;
+    for (const word of title.querySelectorAll(".closing-word")) {
+      word.setAttribute("aria-hidden", "true");
+      word.replaceChildren(...Array.from(word.textContent, (character) => {
+        const letter = document.createElement("span");
+        letter.textContent = character;
+        letter.style.setProperty("--beat", beat++);
+        return letter;
+      }));
+    }
+  }
+
   function animate(duration, render) {
     const start = performance.now();
     return new Promise((resolve) => {
@@ -277,6 +292,7 @@
     document.addEventListener("fullscreenchange", updateFullscreen);
   }
 
+  prepareClosing();
   showControls(byId.get(window.location.hash.slice(1)) ?? 0);
   watchChapters();
   if (observer) root.classList.add("has-presentation");
