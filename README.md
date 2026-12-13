@@ -5,9 +5,11 @@ Apoyo visual en inglés para la presentación oral de `Proyecto Final Ingles.md`
 ## Para presentar
 
 1. Abrí **`index.html`** en Chrome, Edge o Firefox. No necesitás instalar nada, iniciar un servidor ni conectarte a Internet.
-2. Hacé clic en **Start presentation**. Usá **← / →** o **Previous / Next** para moverte. También podés usar el scroll o elegir un capítulo en la barra superior.
+2. Hacé clic en **Start presentation**. Cada gesto de la rueda o del trackpad mueve una filmina. También podés usar **Previous / Next**, las flechas, **Page Up / Page Down** o elegir un capítulo en la barra superior.
 3. El ícono de esquinas activa la pantalla completa cuando el navegador lo permite. Salí con **Esc**. En Windows, también podés usar **F11**.
 4. Después de **What is there to see?**, avanzá una vez más para mostrar la anécdota de la lluvia y las abejas. La pantalla se queda ahí hasta que sigas.
+
+La línea debajo del menú muestra el progreso de las siete filminas. En pantallas chicas, si una filmina es más alta que la pantalla, podés recorrerla hasta el final antes de avanzar. **Back to the start** reinicia la presentación y sus animaciones.
 
 Para pasarla a otra computadora, copiá `index.html`, los tres archivos CSS de la raíz, `presentation.js` y la carpeta `assets/` juntos.
 

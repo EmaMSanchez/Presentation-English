@@ -8,7 +8,7 @@
   --text-2xl: 1.5rem; --text-3xl: 1.875rem; --text-4xl: 2.25rem; --text-5xl: 3rem; --text-6xl: 3.75rem; --text-7xl: 4.5rem; --text-8xl: 6rem;
   --text-display: var(--text-7xl); --text-section: var(--text-6xl); --text-title: var(--text-3xl); --text-lead: var(--text-xl);
   --ease-out: cubic-bezier(0.32, 0.72, 0, 1);
-  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms; --dur-slide: 700ms;
   --container: 1440px; --gutter: var(--space-4xl); --gap-columns: var(--space-xl);
   --header-height: 64px; --control-height: 48px;
   --z-raised: 10; --z-sticky: 20; --z-sticky-nav: 30;

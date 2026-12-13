@@ -8,6 +8,12 @@
 @import url("./tokens.css");
 @import url("./base.css");
 
+/* Native swipes and scrollbar navigation stop at the same landmarks as the player. */
+html { scroll-snap-type: y mandatory; }
+html.is-traveling { scroll-snap-type: none; touch-action: pan-x pinch-zoom; }
+body { padding-top: var(--header-height); }
+.scene, .site-footer { scroll-snap-align: start; scroll-snap-stop: always; }
+
 .sprite {
   position: absolute;
   width: 0;
@@ -34,11 +40,24 @@
 .skip-link:focus-visible { transform: translateY(0); }
 
 .site-header {
-  position: sticky;
+  position: fixed;
   z-index: var(--z-sticky-nav);
+  inset-inline: 0;
   top: 0;
   background: var(--color-paper);
   border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.site-header::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: -1px;
+  height: var(--rule-heavy);
+  background: var(--color-accent);
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left;
+  transition: transform var(--dur-slide) ease-in-out;
 }
 
 .header-grid {
@@ -159,7 +178,10 @@
 
 .scene {
   min-height: calc(100svh - var(--header-height));
+  min-height: calc(100dvh - var(--header-height));
 }
+
+[data-slot] { overflow: clip; }
 
 .scene :is(h1, h2)[tabindex="-1"]:focus {
   outline: none;
@@ -180,7 +202,7 @@
 .cover-figure, .cover-copy { grid-area: cover; }
 
 .cover-image {
-  height: clamp(400px, calc(100svh - 176px), 760px);
+  height: clamp(320px, calc(100svh - 176px), 760px);
 }
 
 .cover-image img { object-position: 54% 68%; }
@@ -228,9 +250,12 @@
 .cover-copy .button { margin-top: var(--space-lg); }
 
 .content-scene {
+  --scene-top: var(--space-4xl);
+  --scene-bottom: var(--space-6xl);
+  --stage-height: calc(100svh - var(--header-height) - var(--scene-top) - var(--scene-bottom));
   display: grid;
   align-items: center;
-  padding-block: var(--space-4xl) var(--space-6xl);
+  padding-block: var(--scene-top) var(--scene-bottom);
 }
 
 .content-scene .lead {
@@ -306,6 +331,7 @@
 .map-leader { fill: none; stroke: var(--color-accent); stroke-width: 2px; }
 .map-dot { fill: var(--color-ink); stroke: var(--color-paper); stroke-width: 2px; }
 .map-dot--main { fill: var(--color-accent); stroke-width: 3px; }
+.map-ripple { fill: none; stroke: var(--color-accent); opacity: 0; }
 .map-city { fill: var(--color-ink); font-size: var(--text-2xl); font-weight: 700; }
 .map-city--main { fill: var(--color-accent); font-size: var(--text-3xl); }
 .map-region { fill: var(--color-muted); font-size: var(--text-xl); }
@@ -329,7 +355,7 @@
 .water-figure { grid-area: photo; }
 
 .water-image {
-  height: clamp(300px, calc(100svh - var(--header-height) - 208px), 600px);
+  height: clamp(300px, calc(var(--stage-height) - 56px), 600px);
   background: var(--color-deep);
 }
 
@@ -424,17 +450,55 @@
 
 .story-line { display: block; }
 .story-word { display: inline-block; }
+.story-word:last-child { color: var(--color-accent); }
 
 @media (prefers-reduced-motion: no-preference) {
-  .has-presentation .story:not(.is-told) .story-word { opacity: 0.60; }
-  .story.is-told .story-word {
-    animation: tell-the-story var(--dur-long) var(--ease-out) both;
-    animation-delay: calc(var(--beat) * 42ms);
+  ::view-transition-old(root), ::view-transition-new(root) {
+    animation-duration: var(--dur-slide);
+    animation-timing-function: ease-in-out;
   }
 
-  @keyframes tell-the-story {
-    from { opacity: 0.60; transform: translateY(4px); }
+  .scene.is-current:not(.story) :is(h1, h2) {
+    animation: enter-scene var(--dur-slide) var(--ease-out) 300ms backwards;
+  }
+
+  .scene.hero.is-current h1 { animation-delay: 0ms; }
+
+  .scene.is-current [data-slot] img {
+    animation: settle-photo 1400ms ease-out backwards;
+  }
+
+  .location.is-current .map-ripple {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: locate 850ms ease-out 600ms 2;
+  }
+
+  .sights.is-current .place-list li {
+    animation: enter-scene var(--dur-long) var(--ease-out) backwards;
+    animation-delay: calc(440ms + var(--beat) * 90ms);
+  }
+
+  .has-presentation .story:not(.is-told) .story-word { opacity: 0.24; }
+  .story.is-told .story-word {
+    animation: enter-scene var(--dur-long) var(--ease-out) backwards;
+    animation-delay: calc(var(--beat) * 80ms + var(--pause, 0ms));
+  }
+  .story-line:last-child { --pause: 180ms; }
+
+  @keyframes enter-scene {
+    from { opacity: 0.24; transform: translateY(14px); }
     to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes settle-photo {
+    from { transform: scale(1.055); }
+    to { transform: scale(1); }
+  }
+
+  @keyframes locate {
+    from { opacity: 0.95; transform: scale(1); }
+    to { opacity: 0; transform: scale(2.8); }
   }
 }
 
@@ -587,6 +651,48 @@
   .cover-phrase { font-size: var(--text-5xl); }
 }
 
+/* Keep the photos, captions and controls inside a single projection screen. */
+@media (width > 45rem) {
+  .map-figure, .memory-figure {
+    justify-self: center;
+    width: 100%;
+    max-width: max(20rem, calc((var(--stage-height) - 44px) * 1.48));
+  }
+
+  .sights-image {
+    max-height: max(12rem, calc(var(--stage-height) - var(--text-section) - var(--gap-columns) - var(--space-3xl)));
+  }
+}
+
+@media (width > 45rem) and (height <= 51rem) {
+  .content-scene {
+    --scene-top: clamp(var(--space-md), 100svh - 46rem, var(--space-4xl));
+    --scene-bottom: var(--space-5xl);
+  }
+
+  .sights-layout { row-gap: var(--space-md); }
+  .place-list li { padding-block: var(--space-xs); }
+  .census { margin-top: var(--space-lg); padding-top: var(--space-md); }
+}
+
+@media (width > 45rem) and (height <= 44rem) {
+  .content-scene {
+    --text-section: var(--text-5xl);
+    --text-lead: var(--text-lg);
+    --text-2xl: var(--text-xl);
+  }
+
+  .population { font-size: var(--text-6xl); }
+  .content-scene .lead, .census, .water-cues { margin-top: var(--space-md); }
+  .census { padding-top: var(--space-xs); }
+  .place-list p, .summer { font-size: var(--text-md); line-height: 1.4; }
+}
+
+@media (45rem < width <= 75rem) and (height <= 45rem) {
+  .location-layout { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+  .sights-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 @media (max-width: 45rem) {
   :root { --header-height: 96px; }
 
@@ -607,7 +713,6 @@
 
   .hero {
     --text-display: var(--text-5xl);
-    min-height: min(calc(100svh - var(--header-height)), 40rem);
     padding-block: var(--space-md) var(--space-3xl);
   }
 
@@ -625,29 +730,36 @@
   .cover-phrase { font-size: var(--text-3xl); }
 
   .content-scene {
-    min-height: 0;
-    padding-block: var(--space-3xl) var(--space-6xl);
+    --scene-top: var(--space-md);
+    --scene-bottom: var(--space-5xl);
   }
 
   .location-layout, .water-layout, .sights-layout, .memory-layout, .footer-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .location-layout, .water-layout, .sights-layout, .memory-layout { row-gap: var(--space-lg); }
+  .location-layout, .water-layout, .sights-layout, .memory-layout { row-gap: var(--space-md); }
+  .content-scene .caption { min-height: var(--space-xl); padding-block: var(--space-2xs); }
   .content-scene .lead { margin-top: var(--space-md); }
-  .census { margin-top: var(--space-lg); padding-top: var(--space-md); }
-  .population { font-size: var(--text-6xl); }
+  .location-layout { row-gap: var(--space-sm); }
+  .census { margin-top: var(--space-sm); padding-top: var(--space-xs); }
+  .census h3, .place-list h3 { font-size: var(--text-xl); }
+  .population { margin-top: var(--space-xs); font-size: var(--text-6xl); }
+  .summer, .place-list p { font-size: var(--text-md); line-height: 1.4; }
+  .summer { margin-top: var(--space-xs); }
+  .census-label { margin-top: var(--space-2xs); }
   .census-label, .water .caption, .recommendation p { font-size: var(--text-lg); }
   .map-city { font-size: var(--text-3xl); }
   .map-city--main { font-size: var(--text-4xl); }
   .map-region, .map-mark { font-size: var(--text-2xl); }
   .water-layout { grid-template-areas: "text" "photo"; }
-  .water-cues { margin-top: var(--space-lg); }
+  .water-cues { margin-top: var(--space-md); }
+  .water-cues div { padding-block: var(--space-sm); }
   .water-image { height: auto; aspect-ratio: 4 / 3; }
   .water-image img { position: absolute; inset: 0; }
   .sights-layout { grid-template-areas: "title" "places" "photo"; }
-  .place-list li { padding-block: var(--space-md); }
-  .story, .closing { min-height: calc(100svh - var(--header-height)); }
+  .sights-image { aspect-ratio: 7 / 3; }
+  .place-list li { gap: var(--space-sm); padding-block: var(--space-xs); }
   .story-inset { padding-top: var(--space-lg); }
   .story-setup { margin-bottom: var(--space-lg); font-size: var(--text-lg); }
   .closing-inset h2 { font-size: var(--text-6xl); }
